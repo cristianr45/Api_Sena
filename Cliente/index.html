@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso API - SENA</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #e9ecef; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 320px; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 6px; color: white; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .login { background: #28a745; }
+        .register { background: #007bff; }
+        #msg { margin-top: 1rem; text-align: center; font-size: 14px; display: none; padding: 10px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 style="text-align:center">Bienvenido</h2>
+        <input type="text" id="user" placeholder="Usuario">
+        <input type="password" id="pass" placeholder="Contraseña">
+        <button class="login" onclick="validar()">Entrar</button>
+        <button class="register" onclick="registrar()">Registrar nuevo</button>
+        <div id="msg"></div>
+    </div>
+
+    <script>
+        async function validar() {
+            const formData = new FormData();
+            formData.append('username', document.getElementById('user').value);
+            formData.append('password', document.getElementById('pass').value);
+
+            const res = await fetch('../servidor/login.php', { method: 'POST', body: formData });
+            const data = await res.json();
+
+            if (data.mensaje === "autenticación satisfactoria") {
+                // Si es correcto, guardamos el nombre y redirigimos
+                localStorage.setItem('usuarioLogueado', document.getElementById('user').value);
+                window.location.href = 'dashboard.html';
+            } else {
+                const msgDiv = document.getElementById('msg');
+                msgDiv.style.display = 'block';
+                msgDiv.innerText = data.mensaje || data.error;
+                msgDiv.style.background = '#f8d7da';
+            }
+        }
+
+        async function registrar() {
+            const formData = new FormData();
+            formData.append('username', document.getElementById('user').value);
+            formData.append('password', document.getElementById('pass').value);
+            const res = await fetch('../servidor/registro.php', { method: 'POST', body: formData });
+            const data = await res.json();
+            alert(data.mensaje || data.error);
+        }
+    </script>
+</body>
+</html>

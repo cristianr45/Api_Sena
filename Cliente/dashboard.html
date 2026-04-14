@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Control - SENA</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; text-align: center; padding-top: 100px; background: #f4f7f6; margin: 0; }
+        .welcome-box { background: white; display: inline-block; padding: 3rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #28a745; margin-bottom: 10px; }
+        p { color: #666; font-size: 18px; }
+        .logout-btn { background: #dc3545; color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 20px; transition: background 0.3s; }
+        .logout-btn:hover { background: #c82333; }
+    </style>
+</head>
+<body>
+    <div class="welcome-box">
+        <h1>¡Bienvenido!</h1>
+        <p>Has iniciado sesión correctamente como: <strong id="nombreUser"></strong></p>
+        <button class="logout-btn" onclick="salir()">Cerrar Sesión</button>
+    </div>
+
+    <script>
+        // Verificamos que el usuario realmente pasó por el login
+        const usuario = localStorage.getItem('usuarioLogueado');
+        if (!usuario) {
+            window.location.href = 'index.html';
+        } else {
+            document.getElementById('nombreUser').innerText = usuario;
+        }
+
+        async function salir() {
+            try {
+                // Llamamos al logout del servidor para limpiar sesión en PHP
+                await fetch('../Servidor/logout.php');
+                localStorage.removeItem('usuarioLogueado');
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error("Error al cerrar sesión:", error);
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

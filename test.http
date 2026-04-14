@@ -1,0 +1,5 @@
+### Prueba de Login
+POST http://localhost/api_sena/login.php
+Content-Type: application/x-www-form-urlencoded
+
+username=christian&password=12345
